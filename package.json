@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "start": "npx --yes serve@14 -l $PORT -s .",
     "check": "node check.js",
     "dry": "node sweep.js accounts.json --dry",
     "sweep": "node sweep.js accounts.json",
