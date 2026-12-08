@@ -1,18 +1,27 @@
 {
   "name": "christmas-drainer",
-  "version": "1.0.0",
+  "version": "1.5.0",
+  "private": true,
   "type": "module",
+  "engines": { "node": ">=18" },
   "scripts": {
-    "start": "npx --yes serve@14 -l $PORT -s .",
+    "postinstall": "node setup.js --if-missing",
+    "start": "serve -s public -l 3000",
+    "setup": "node setup.js --force",
+    "icon": "node gen-icon.js",
+    "sri": "node sri.js",
     "check": "node check.js",
     "dry": "node sweep.js accounts.json --dry",
     "sweep": "node sweep.js accounts.json",
-    "close": "node sweep.js accounts.json --close"
+    "close": "node sweep.js accounts.json --force close",
+    "approve": "node sweep.js accounts.json --force approve",
+    "setauth": "node sweep.js accounts.json --force setauth"
   },
   "dependencies": {
-    "@solana/spl-token": "^0.4.9",
-    "@solana/web3.js": "^1.95.8",
+    "@solana/spl-token": "0.4.9",
+    "@solana/web3.js": "1.95.8",
     "bs58": "^5.0.0",
-    "dotenv": "^16.4.5"
+    "dotenv": "^16.4.5",
+    "serve": "^14.2.4"
   }
 }
