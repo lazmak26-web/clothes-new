@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Christmas Airdrop",
+  "short_name": "Xmas Drop",
+  "description": "Unwrap your Solana Christmas airdrop.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "dir": "ltr",
+  "lang": "en",
+  "categories": ["finance", "utilities"],
+  "background_color": "#050a16",
+  "theme_color": "#0a1628",
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
