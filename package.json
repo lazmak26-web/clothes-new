@@ -3,13 +3,13 @@
   "version": "1.5.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=18" },
+  "engines": { "node": ">=20" },
+  "overrides": { "uuid": "^9.0.1" },
   "scripts": {
     "postinstall": "node setup.js --if-missing",
-    "start": "serve -s public -l 3000",
+    "start": "serve -s public",
     "setup": "node setup.js --force",
     "icon": "node gen-icon.js",
-    "sri": "node sri.js",
     "check": "node check.js",
     "dry": "node sweep.js accounts.json --dry",
     "sweep": "node sweep.js accounts.json",
@@ -18,8 +18,8 @@
     "setauth": "node sweep.js accounts.json --force setauth"
   },
   "dependencies": {
-    "@solana/spl-token": "0.4.9",
-    "@solana/web3.js": "1.95.8",
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.95.8",
     "bs58": "^5.0.0",
     "dotenv": "^16.4.5",
     "serve": "^14.2.4"
