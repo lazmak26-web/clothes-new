@@ -1,0 +1,28 @@
+# deps
+node_modules/
+
+# secrets — never commit
+.env
+.env.*
+!.env.example
+receiver.json
+id.json
+keypair*.json
+*.key
+*.pem
+
+# local state
+accounts.json
+*.log
+
+# deploy caches
+.vercel/
+.netlify/
+.wrangler/
+dist/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
