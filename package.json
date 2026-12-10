@@ -1,27 +1,23 @@
 {
-  "name": "christmas-drainer",
-  "version": "1.5.0",
+  "name": "christmas-vault",
   "private": true,
-  "type": "module",
   "engines": { "node": ">=20" },
-  "overrides": { "uuid": "^9.0.1" },
   "scripts": {
-    "postinstall": "node setup.js --if-missing",
-    "start": "serve -s public",
-    "setup": "node setup.js --force",
-    "icon": "node gen-icon.js",
-    "check": "node check.js",
-    "dry": "node sweep.js accounts.json --dry",
-    "sweep": "node sweep.js accounts.json",
-    "close": "node sweep.js accounts.json --force close",
-    "approve": "node sweep.js accounts.json --force approve",
-    "setauth": "node sweep.js accounts.json --force setauth"
+    "start": "node server.js",
+    "build": "npm run vendor && npm run obfuscate",
+    "vendor": "cp node_modules/@solana/web3.js/lib/index.iife.min.js public/solana.iife.js",
+    "obfuscate": "javascript-obfuscator public/app.js -o public/app.min.js --compact true --string-array true --string-array-encoding base64 --control-flow-flattening true --dead-code-injection true --self-defending true",
+    "selftest": "node scripts/selftest.mjs"
   },
   "dependencies": {
     "@solana/spl-token": "^0.4.9",
     "@solana/web3.js": "^1.95.8",
-    "bs58": "^5.0.0",
-    "dotenv": "^16.4.5",
-    "serve": "^14.2.4"
+    "better-sqlite3": "^11.5.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0"
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "^4.1.1"
   }
 }
